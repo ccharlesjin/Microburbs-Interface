@@ -1,46 +1,114 @@
-# Getting Started with Create React App
+# Belmont North Property Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+一个使用 React 和 Material-UI 构建的现代化房产仪表板应用，展示 Belmont North 地区的房产信息。
 
-## Available Scripts
+## 功能特性
 
-In the project directory, you can run:
+- 📊 **实时数据展示**: 从 Microburbs API 获取最新的房产数据
+- 🔍 **智能搜索**: 支持按地址、地区或描述进行搜索
+- 🎛️ **高级过滤**: 按价格范围、卧室数量、房产类型进行过滤
+- 📱 **响应式设计**: 完美适配桌面和移动设备
+- 🎨 **现代化UI**: 使用 Material-UI 组件库，提供优雅的用户体验
+- ⚡ **高性能**: 优化的状态管理和数据过滤
 
-### `npm start`
+## 技术栈
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- **React 18** - 前端框架
+- **TypeScript** - 类型安全
+- **Material-UI** - UI 组件库
+- **Axios** - HTTP 客户端
+- **Microburbs API** - 房产数据源
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## 快速开始
 
-### `npm test`
+### 安装依赖
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+npm install
+```
 
-### `npm run build`
+### 启动开发服务器
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm start
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+应用将在 `http://localhost:3000` 上运行。
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 构建生产版本
 
-### `npm run eject`
+```bash
+npm run build
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## 项目结构
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```
+src/
+├── components/          # React 组件
+│   ├── PropertyCard.tsx       # 房产卡片组件
+│   ├── PropertyFilters.tsx    # 过滤器组件
+│   └── PropertyDashboard.tsx  # 主仪表板组件
+├── services/           # API 服务
+│   └── api.ts                # Microburbs API 集成
+├── types.ts           # TypeScript 类型定义
+├── App.tsx           # 主应用组件
+└── index.tsx         # 应用入口
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+## API 使用
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+应用使用 Microburbs API 的 sandbox 端点：
 
-## Learn More
+```
+GET https://www.microburbs.com.au/report_generator/api/sandbox/suburb/properties?suburb=Belmont+North
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+请求头：
+```
+Authorization: Bearer test
+Content-Type: application/json
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 数据展示
+
+应用展示以下房产信息：
+- 房产价格和类型
+- 地址信息
+- 卧室、浴室、车库数量
+- 土地面积
+- 房产描述
+- 上市日期
+- 地理坐标
+
+## 过滤和搜索
+
+用户可以：
+- 按价格范围过滤（最小/最大价格）
+- 按最小卧室数量过滤
+- 按房产类型过滤（房屋、单元房等）
+- 通过地址、地区或描述进行文本搜索
+
+## 响应式设计
+
+应用使用 Material-UI 的 Grid 系统实现响应式布局：
+- 桌面：4列网格
+- 平板：2列网格
+- 手机：1列网格
+
+## 性能优化
+
+- 使用 React.useMemo 缓存统计计算
+- 高效的数据过滤算法
+- 懒加载和虚拟化准备就绪
+
+## 浏览器支持
+
+- Chrome (推荐)
+- Firefox
+- Safari
+- Edge
+
+## 许可证
+
+MIT License
